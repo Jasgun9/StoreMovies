@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='autoComplete/autoComplete.css') }}">
+    <title>MOVIESSS</title>
+  </head>
+  <body style="background-color: var(--raisin-black);color:white;">
+
+    <nav class="navbar navbar-expand-lg" style="background-color: var(--van-dyke);color:white;">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">MOVIESSS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="color:white;">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Link</a>
+            </li>
+            
+            
+          </ul>
+          <button type="button" style="background-color: var(--imperial-red);color:white;" class="btn my-3 mx-3" data-bs-toggle="modal" data-bs-target="#AddModal">
+            Add Movie
+          </button>
+          <form class="d-flex">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+
+
+
+
+<style>
+  .mr{
+    margin-left: 25px !important;
+  }
+  .au{
+    margin: auto;
+  }
+
+</style>
+
+
+    <!-- Button trigger modal -->
+
+
+<!-- Modal -->
+
+<div class="modal fade" id="AddModal" tabindex="-1" aria-labelledby="AddModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content" style="background-color: #1e293b;">
+      <div class="modal-header">
+        <h5 class="modal-title" id="AddModalLabel">Modal title</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        
+
+
+
+        <div class="input-group mb-3 autoComplete_wrapper">
+          <label for="name" class="form-label au">Enter the Movie Name</label>
+          <input id="autoComplete" dir="ltr" spellcheck=false autocorrect="off" autocomplete="off" autocapitalize="off" type="text" class="form-control mr" id="name" placeholder="Movie Name" required>
+        </div>
+
+
+        
+        <div class="input-group mb-3">
+          <label for="date" class="form-label au">Date</label>
+          <input type="date" class="form-control mr" id="date" placeholder="Date">
+        </div>
+        
+        <div class="input-group mb-3">
+          <label for="type" class="form-label au">Type</label>
+        <select class="form-select mr" id="type" aria-label="type">
+          <option value="Movie" selected>Movie</option>
+          <option value="Series">Series</option>
+        </select>
+      </div>
+
+
+
+
+
+
+      <div class="input-group mb-3">
+        <label for="season" class="form-label au">Season</label>
+      <select class="form-select mr" id="season" aria-label="season">
+        <option value="1" selected>Season 1</option>
+        <option value="2">Season 2</option>
+        <option value="3">Season 3</option>
+        <option value="4">Season 4</option>
+        <option value="5">Season 5</option>
+        <option value="6">Season 6</option>
+        <option value="7">Season 7</option>
+        <option value="8">Season 8</option>
+        <option value="9">Season 9</option>
+      </select>
+    </div>
+
+
+
+    <div class="input-group mb-3">
+      <label for="mode" class="form-label au">Mode</label>
+    <select class="form-select mr" id="mode" aria-label="mode">
+      <option value="OTT" selected>OTT</option>
+      <option value="PVR">PVR</option>
+    </select>
+  </div>
+
+
+
+
+
+
+        
+    <div class="input-group mb-3">
+      <label for="language" class="form-label au">Language</label>
+    <select class="form-select mr" id="language" aria-label="language">
+      <option value="Hindi" selected>Hindi</option>
+      <option value="English">English</option>
+    </select>
+  </div>
+
+
+
+  
+  <div class="input-group mb-3">
+    <label for="spl" class="form-label au">Spl</label>
+  <select class="form-select mr" id="spl" aria-label="spl">
+    <option value="2d" selected>2d</option>
+    <option value="3d">3d</option>
+    <option value="Imax 3d">Imax 3d</option>
+  </select>
+</div>
+
+
+
+
+
+
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" id="submitData" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="alertss">
+
+</div>
+
+
+
+<div class="container mt-3" style="display: flex;justify-content: flex-end;">
+  <select style="background-color: #1e293b; width:12%; color: white" class="form-select mr" id="Showtype" aria-label="Showtype">
+    <option value="Grid" selected>Grid</option>
+    <option value="Table">Table</option>
+    
+  </select>
+</div>
+
+
+
+
+    {% block body %} {% endblock %}
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+   
+    <script>
+      const autoCompleteJS = new autoComplete({
+        selector: "#autoComplete",
+        placeHolder: "Search for Movie...",
+        data: {
+            // src: ["Sauce - Thousand Island", "Wild Boar - Tenderloin", "Goat - Whole Cut"],
+            src: async (query)=>{
+try{
+  const source = await fetch(`/search?movieName=${value}`);
+      const data = await source.json();
+
+
+
+
+
+
+      return data;
+}
+catch{
+  console.log("error")
+  return []
+
+}
+            }
+            
+        },
+        resultsList: {
+            element: (list, data) => {
+                if (!data.results.length) {
+                    // Create "No Results" message element
+                    const message = document.createElement("div");
+                    // Add class to the created element
+                    message.setAttribute("class", "no_result");
+                    // Add message text content
+                    message.innerHTML = `<span>Found No Results for "${data.query}"</span>`;
+                    // Append message element to the results list
+                    list.prepend(message);
+                }
+            },
+            noResults: true,
+        },
+        resultItem: {
+            highlight: true
+        },
+        events: {
+            input: {
+                selection: (event) => {
+                    const selection = event.detail.selection.value;
+                    autoCompleteJS.input.value = selection;
+                    code(selection);
+                }
+            }
+        }
+    });
+
+
+    const code = async (val)=>{
+      const source = await fetch(`/getCode?name=${val}`);
+      const data = await source.text();
+      console.log(data)
+    }
+
+
+      document.querySelector("#autoComplete").addEventListener("input", () => {
+        value = document.querySelector("#autoComplete").value;
+        console.log(value)
+      
+    })
+
+
+    
+
+  </script>
+<!-- 
+  <script>
+    // Initialize autoComplete.js
+    const autoCompleteJS = new autoComplete({
+        selector: "#autoComplete",
+        data: {
+            src: async (query) => {
+                try {
+                    // Fetch suggestions from the Flask endpoint
+                    const source = await fetch(`/autocomplete?movieName=${query}`);
+                    const data = await source.json();
+                    return data; // Return the list of movie suggestions
+                } catch (error) {
+                    console.error(error);
+                    return [];
+                }
+            },
+        },
+        threshold: 2, // Start searching after 2 characters
+        debounce: 300, // Wait 300ms after typing
+        resultsList: {
+            render: true,
+            container: (source) => {
+                source.setAttribute("id", "autoComplete_list");
+            },
+            element: "ul",
+            destination: document.querySelector("#autoComplete"),
+            position: "afterend",
+        },
+        resultItem: {
+            content: (data, source) => {
+                source.innerHTML = data.match;
+            },
+            element: "li",
+        },
+        onSelection: (feedback) => {
+            const selection = feedback.selection.value;
+            document.querySelector("#autoComplete").value = selection;
+            console.log("Selected movie:", selection);
+        },
+    });
+</script> -->
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>

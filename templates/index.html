@@ -1,0 +1,718 @@
+{% extends "layout.html" %}
+
+{% block body %} 
+
+
+
+<style>
+    
+    .container th, .container td{
+        color: white;
+    }
+    .maint{
+        padding: 10px 10px;
+        border-radius: 20px;
+        box-shadow: 7px 6px 15px 6px #0000005c;
+        font-size: 1.2rem;
+        background-color: #1e293b;
+    }
+    .contain{
+        width: 85%;
+        margin-left: auto;
+        margin-right: auto;
+        height: 100%;
+    }
+    .content{
+        display: flex
+        ;
+            width: 100%;
+            flex-wrap: wrap;
+            height: 100%;
+            justify-content: center;
+            
+    }
+    .box{
+        width: 501px;
+        height: 433px;
+        background-color: blue;
+        margin: 10px;
+    }
+</style>
+
+
+
+
+<style>
+    .theme-dark{
+        --text: var(--grey-400);
+  --text-alt: var(--white);
+  --background: var(--grey-900);
+  --background-alt: var(--grey-800);
+  --background-shade: var(--grey-700);
+
+
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  
+    }
+
+
+
+    
+.card {
+    margin: 16px 14px;
+    max-width: 32ch;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 2rem var(--shadow);
+    overflow: hidden;
+    transform: scale(1);
+    transition: transform ease-in-out 0.3s;
+    background-color: var(--background-alt);
+    color: var(--text);
+  }
+  
+  .card:hover {
+    transform: scale(1.025);
+  }
+  
+  .card-content {
+    padding: 1.0rem 1rem;
+  }
+  
+  .card-thumbnail-wrapper {
+    /*max-height: 255px;*/
+    overflow: hidden;
+  }
+  
+  .card-thumbnail {
+    transform: scale(1);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    transition: transform ease-in-out 0.3s;
+  }
+  
+  .card:hover .card-thumbnail {
+    transform: scale(1.05);
+  }
+  
+  .card-title {
+    margin-top: unset;
+    margin-bottom: 0.35rem;
+    font-size: var(--fs-300);
+    color: var(--text-alt);
+  }
+  
+  .card-featured {
+    display: flex;
+    margin-bottom: 1.5rem;
+    font-size: var(--fs-200);
+  }
+  
+  /* Card button */
+  .card-action {
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: var(--fs-100);
+    color: var(--primary);
+    background-color: transparent;
+    transition: all cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s;
+  }
+  
+  .card-action:hover {
+    border-color: var(--primary-50);
+    color: var(--background-alt);
+    background-color: var(--primary-50);
+  }
+</style>
+
+
+
+
+<style>
+  
+  
+.content {
+  -moz-column-count: 1;
+       column-count: 1;
+  -moz-column-gap: 20px;
+       column-gap: 20px;
+  -moz-column-fill: balance;
+       column-fill: balance;
+  margin: 20px auto 0;
+  padding: 2rem;
+}
+.content .card {
+  display: inline-block;
+  margin: 0 0 20px;
+  page-break-inside: avoid;
+  -moz-column-break-inside: avoid;
+  break-inside: avoid;
+  width: 100%;
+}
+.content .card img {
+  width: 100% !important;
+  /* height: auto; */
+}
+
+.content .card video {
+  width: 100% !important;
+  /* height: auto; */
+}
+
+@media (min-width: 600px) {
+  .content {
+    -moz-column-count: 2;
+         column-count: 2;
+  }
+}
+@media (min-width: 900px) {
+  .content {
+    -moz-column-count: 3;
+         column-count: 3;
+  }
+}
+@media (min-width: 1200px) {
+  .content {
+    -moz-column-count: 4;
+         column-count: 4;
+  }
+  
+  
+}
+
+
+
+</style>
+
+
+
+<div class="contain">
+    <div class="content theme-dark" id="data">
+        
+    
+      
+      
+      
+      
+      
+      
+    
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .mr{
+    margin-left: 25px !important;
+  }
+  .au{
+    margin: auto;
+  }
+
+</style>
+
+
+    <!-- Button trigger modal -->
+
+
+<!-- Modal -->
+
+<div class="modal fade" id="EditModal" tabindex="-1" aria-labelledby="EditModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content" style="background-color: #1e293b;">
+      <div class="modal-header">
+        <h5 class="modal-title" id="EditModalLabel">Modal title</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        
+
+
+
+        <div class="input-group mb-3">
+          <label for="name" class="form-label au">Enter the Movie Name</label>
+          <input id="editname" dir="ltr" spellcheck=false autocorrect="off" autocomplete="off" autocapitalize="off" type="text" class="form-control mr" id="name" placeholder="Movie Name" required>
+        </div>
+
+
+        
+        <div class="input-group mb-3">
+          <label for="date" class="form-label au">Date</label>
+          <input type="date" class="form-control mr" id="editdate" placeholder="Date">
+        </div>
+        
+        <div class="input-group mb-3">
+          <label for="type" class="form-label au">Type</label>
+        <select class="form-select mr" id="edittype" aria-label="type">
+          <option value="Movie" selected>Movie</option>
+          <option value="Series">Series</option>
+        </select>
+      </div>
+
+
+
+
+
+
+      <div class="input-group mb-3">
+        <label for="season" class="form-label au">Season</label>
+      <select class="form-select mr" id="editseason" aria-label="season">
+        <option value="1" selected>Season 1</option>
+        <option value="2">Season 2</option>
+        <option value="3">Season 3</option>
+        <option value="4">Season 4</option>
+        <option value="5">Season 5</option>
+        <option value="6">Season 6</option>
+        <option value="7">Season 7</option>
+        <option value="8">Season 8</option>
+        <option value="9">Season 9</option>
+      </select>
+    </div>
+
+
+
+    <div class="input-group mb-3">
+      <label for="mode" class="form-label au">Mode</label>
+    <select class="form-select mr" id="editmode" aria-label="mode">
+      <option value="OTT" selected>OTT</option>
+      <option value="PVR">PVR</option>
+    </select>
+  </div>
+
+
+
+
+
+
+        
+    <div class="input-group mb-3">
+      <label for="language" class="form-label au">Language</label>
+    <select class="form-select mr" id="editlanguage" aria-label="language">
+      <option value="Hindi" selected>Hindi</option>
+      <option value="English">English</option>
+    </select>
+  </div>
+
+
+
+  
+  <div class="input-group mb-3">
+    <label for="spl" class="form-label au">Spl</label>
+  <select class="form-select mr" id="editspl" aria-label="spl">
+    <option value="2d" selected>2d</option>
+    <option value="3d">3d</option>
+    <option value="Imax 3d">Imax 3d</option>
+  </select>
+</div>
+
+
+
+
+
+
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" id="editDatacommit" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+  let editingid = ""
+
+  const editData = async (id)=>{
+    console.log(id)
+
+    const source = await fetch("/getData");
+    const data = await source.json();
+let mov = data.find(m => m.sno  == id);
+
+if (mov.date === ""){
+  document.querySelector("#editname").value = mov.name;
+document.querySelector("#edittype").value = mov.type;
+document.querySelector("#editseason").value = mov.season;
+document.querySelector("#editmode").value = mov.mode;
+document.querySelector("#editlanguage").value = mov.language;
+document.querySelector("#editspl").value = mov.spl;
+editingid = id
+}
+else{
+  document.querySelector("#editname").value = mov.name;
+document.querySelector("#editdate").value = mov.date;
+document.querySelector("#edittype").value = mov.type;
+document.querySelector("#editseason").value = mov.season;
+document.querySelector("#editmode").value = mov.mode;
+document.querySelector("#editlanguage").value = mov.language;
+document.querySelector("#editspl").value = mov.spl;
+editingid = id
+}
+
+
+
+
+
+
+console.log(mov)
+  }
+
+
+
+
+const editDatacommit =  async (name, date, type, season, mode, language, spl, editingid)=>{
+  console.log(name, date, type, season, mode, language, spl, editingid)
+  const source = await fetch("/editData?name="+name+"&date="+date+"&type="+type+"&season="+season+"&mode="+mode+"&language="+language+"&spl="+spl+"&editingid="+editingid);
+  const data = await source.json();
+  document.querySelector("#alertss").innerHTML = `<div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>${name} Succesfully Edited...
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>`
+  loadData()
+
+  console.log(data)
+
+
+}
+
+  document.querySelector("#editDatacommit").addEventListener('click', ()=>{
+    name = document.querySelector("#editname").value;
+  date = document.querySelector("#editdate").value;
+  type = document.querySelector("#edittype").value;
+  season = document.querySelector("#editseason").value;
+  mode = document.querySelector("#editmode").value;
+  language = document.querySelector("#editlanguage").value;
+  spl = document.querySelector("#editspl").value;
+
+  
+
+  editDatacommit(name, date, type, season, mode, language, spl, editingid)
+
+  })
+
+
+
+
+
+
+  const submitData=  async (name, date, type, season, mode, language, spl)=>{
+
+    console.log(name, date, type, season, mode, language, spl)
+    const source = await fetch("/addMovie?name="+name+"&date="+date+"&type="+type+"&season="+season+"&mode="+mode+"&language="+language+"&spl="+spl);
+    const data = await source.json();
+    document.querySelector("#alertss").innerHTML = `<div class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>${name} Succesfully Added...
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>`
+    
+    loadData()
+    console.log(data)
+  }
+  btn = document.querySelector("#submitData")
+  btn.addEventListener("click", ()=>{
+    name = document.querySelector("#autoComplete").value;
+  date = document.querySelector("#date").value;
+  type = document.querySelector("#type").value;
+  season = document.querySelector("#season").value;
+  mode = document.querySelector("#mode").value;
+  language = document.querySelector("#language").value;
+  spl = document.querySelector("#spl").value;
+
+    
+  submitData(name, date, type, season, mode, language, spl)
+    
+    
+
+  })
+</script>
+
+
+
+
+<script>
+  const loadData = async (showtype="Grid")=>{
+    //document.querySelector("#data").innerHTML = "";
+    const source = await fetch("/getData");
+    const data = await source.json();
+    let mov = data;
+
+
+
+
+
+    if (showtype==="Grid"){
+      
+      document.querySelector(".contain").innerHTML = "";
+      document.querySelector(".contain").innerHTML = `<div class="content theme-dark" id="data"> </div>`;
+      
+
+
+
+
+    mov.forEach((elem)=>{
+      if(elem.type == "Movie"){
+       document.querySelector("#data").innerHTML += `
+       <article class="card">
+              <div class="card-thumbnail-wrapper">
+                <img src="${elem.imageurl}" alt="Headshot of Eminem" class="card-thumbnail" />
+              </div>
+              <div class="card-content">
+                <header class="card-header">
+                  <h2 class="card-title">${elem.name}</h2>
+                  <div class="card-featured">
+                    <div class="card-stats">Watched on: ${elem.date}</div>
+                    <button class="card-action" data-bs-toggle="modal" data-bs-target="#EditModal" onclick="editData('${elem.sno}')">Edit</button>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>A <b>${elem.type}</b> watched in ${elem.mode}</p>
+              <p>Watched ${elem.ntime} time(s)</p>
+              <p>Language: ${elem.language} (${elem.spl})</p>
+              </div>
+            </article>
+      
+       
+       `
+      }
+     
+     
+      else{
+       document.querySelector("#data").innerHTML += `
+      <article class="card">
+             <div class="card-thumbnail-wrapper">
+               <img src="${elem.imageurl}" alt="Headshot of Eminem" class="card-thumbnail" />
+             </div>
+             <div class="card-content">
+               <header class="card-header">
+                 <h2 class="card-title">${elem.name}</h2>
+                 <div class="card-featured">
+                   <div class="card-stats">Watched on: ${elem.date}</div>
+                   <button class="card-action" data-bs-toggle="modal" data-bs-target="#EditModal" onclick="editData('${elem.sno}')">Edit</button>
+                 </div>
+               </header>
+               <div class="card-body">
+                 <p>A <b>${elem.type}</b> watched in ${elem.mode} Season: ${elem.season}</p>
+              <p>Watched ${elem.ntime} times</p>
+              <p>Language: ${elem.language} (${elem.spl})</p>
+               </div>
+             </div>
+           </article>
+     
+      
+      `
+      }
+         })
+     
+     
+     
+    }
+
+
+
+    else{
+    document.querySelector(".contain").innerHTML = "";
+    document.querySelector(".contain").innerHTML = `
+  <div class="main-table my-4">
+  <div class="container">
+      <div class="maint">
+      <table class="table ">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Date</th>
+              <th scope="col">Type</th>
+              <th scope="col">Season</th>
+              <th scope="col">Mode</th>
+              <th scope="col">ntime</th>
+              <th scope="col">Language</th>
+              <th scope="col">Special</th>
+              <th scope="col">Edit</th>
+              
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            
+            
+            
+          </tbody>
+        </table>
+      </div>
+  </div>
+  </div>
+  `
+    
+
+    
+
+  
+  
+
+
+
+
+  mov.forEach((elem, index)=>{
+
+    if(elem.type == "Movie"){
+
+      document.querySelector("#tbody").innerHTML += `
+     
+  <tr>
+    <th scope="row">${index+1}</th>
+    <td>${elem.name}</td>
+    <td>${elem.date}</td>
+    <td>${elem.type}</td>
+    <td>NaN</td>
+    
+    <td>${elem.mode}</td>
+    <td>${elem.ntime}</td>
+    <td>${elem.language} </td>
+    <td>${elem.spl}</td>
+    <td><button class="card-action" data-bs-toggle="modal" data-bs-target="#EditModal" onclick="editData('${elem.sno}')">Edit</button></td>
+    
+  </tr>
+                  
+                  
+     
+     `
+
+    }
+    else{
+
+
+      document.querySelector("#tbody").innerHTML += `
+     
+  <tr>
+    <th scope="row">${index +1}</th>
+    <td>${elem.name}</td>
+    <td>${elem.date}</td>
+    <td>${elem.type}</td>
+    <td>Season: ${elem.season}</td>
+    
+    <td>${elem.mode}</td>
+    <td>${elem.ntime}</td>
+    <td>${elem.language} </td>
+    <td>${elem.spl}</td>
+    <td><button class="card-action" data-bs-toggle="modal" data-bs-target="#EditModal" onclick="editData('${elem.sno}')">Edit</button></td>
+    
+  </tr>
+                  
+                  
+     
+     `
+
+    }
+    //<img src="${elem.imageurl}" alt="Headshot of Eminem" class="card-thumbnail" />
+     
+    })
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+    
+
+
+  }
+
+  loadData(showtype="Grid")
+
+
+  document.querySelector("#Showtype").addEventListener("change", (e)=>{
+    console.log(e.target.value)
+    console.log("select")
+    loadData(showtype=e.target.value)
+  })
+
+</script>
+
+    {% endblock %}
